@@ -23,6 +23,12 @@ export const getCartId = (): CartId => {
   return isValidCartId(value) ? value : '';
 };
 
+export const getCartIdFromUrl = (): CartId => {
+  const id = new URLSearchParams(window.location.search).get('id');
+
+  return id ?? '';
+};
+
 export const storeCartId = (id: CartId) => {
   Cookies.set(CART_ID_COOKIE, id, { expires: 30, path: '/' });
 };
